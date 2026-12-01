@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" media="print" onload="this.media='all'">
 
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=x51s1kIuAH4_gJjpvJE3T06nJdrCRMFHThKth3WIjMMG04UY6cf-fkptaXb_pvHhzMrSyRuXJEZFjtOn3lSI_UWruRMIE7tu15oTatmcOLYdDRvs37vUabM-fA7dnMAbXx9VE32aC1Qz0jrfVBVVGxZAoiUqORJX2ybxkkuEx1cTEu_60mC3QUYzYAM70thZiUDIoUuqL03RIxm6bNKUc-f5E5xUN43aDglJ2DKlfTQ8vtdB9zcyLUScm2RvOMUPi4OhNknY8IH7u4Pn1BmqwKrUWqeA5Q8XOUhj-4H0Fj4wVKlmz_ZFt6TxIGTmKomTW2_9cKnvi0Oqyl8dmnjEBA" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=vejBtNS68-Zizt48ze3zj-FRZ9BN7tfEFKAs_YDup9tTF0mSTbOPg-leHB0wKy-tN5kVvA2YFQqqe-tZ2wFS4yLdv5Qz5Sphq91S_ExkTn5i5nBBN-RwJMf_s2PHH5Z5eH_5ARvUSWU9InvjxIO0qPWOWSG2k1VifnJfYFW2sj-Ep3ZhXSNOjVgTfJtmDxPPTBcXxrPMeo02V95tvIwFau2x0hDKHr5iorN7oVlCKxKBRKYkbd17axvC0UDPO-B6lL1wfPzq4bk_qSATNazUoqiwElvSHCcSoVj--6gRbg9Bwr6bvVyoyth62guQQ-cyj1etqIP0fpJiBqUepQG8ug" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=xpKnUaTzuPiIj4BZaCnkc3lTXbSaHwOPQ-8wJ4kuXDXG62-BzOSrm-sYvOnqAC1gObywmcwSMA-6I3-sfHBPsPlGOhRoT_H7GceaiLTHpTngb6lMFJNHLvgLrgtxQrNp-6XGDb7VxUQGxgZZ01uBumSaT77iyMl43m4fKAcgcU2Cj0KKKPRP-AVe2kbJ8BCTyzp7ldW0uka4E5IMsfPjYCwLqivDx-0RHcOunKbL_q0WMH0XsiTKQa7IrO1HLXiP6aVsJKgqKoSubT6INysVNPOH7wClnMBNkE9fHBz74uV5hIzvB-GW8w6XC0mJDFbkp9Di0OrNl_QZ_eb_-VXKeg" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=x51s1kIuAH4_gJjpvJE3T06nJdrCRMFHThKth3WIjMMG04UY6cf-fkptaXb_pvHhzMrSyRuXJEZFjtOn3lSI_UWruRMIE7tu15oTatmcOLYdDRvs37vUabM-fA7dnMAbXx9VE32aC1Qz0jrfVBVVGxZAoiUqORJX2ybxkkuEx1cTEu_60mC3QUYzYAM70thZiUDIoUuqL03RIxm6bNKUc-f5E5xUN43aDglJ2DKlfTQ8vtdB9zcyLUScm2RvOMUPi4OhNknY8IH7u4Pn1BmqwKrUWqeA5Q8XOUhj-4H0Fj4wVKlmz_ZFt6TxIGTmKomTW2_9cKnvi0Oqyl8dmnjEBA" charset="UTF-8"></script><style>
 :root{
   --wine:#651b37;
   --wine2:#8c284e;
@@ -262,12 +262,80 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
 .print-signatures{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;font-size:11.5px;page-break-inside:avoid}
 .print-sig-col{border-top:1px solid #333;padding-top:6px;line-height:1.35}
 
+@page{
+  size:A4 portrait;
+  margin:10mm 12mm;
+}
 @media print{
-  body *{visibility:hidden}
-  #printExamModal,#printExamModal *{visibility:visible}
-  #printExamModal{position:absolute;inset:0;background:#fff;padding:0;z-index:99999}
-  .modal-backdrop{background:transparent!important;padding:0!important}
-  .no-print{display:none!important}
+  html, body{
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    background:#fff!important;
+    margin:0!important;
+    padding:0!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  body > *:not(#printExamModal){
+    display:none!important;
+  }
+  #printExamModal{
+    position:static!important;
+    inset:auto!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    overflow:visible!important;
+    background:#fff!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  #printExamModal .modal-card{
+    position:static!important;
+    max-height:none!important;
+    height:auto!important;
+    max-width:100%!important;
+    width:100%!important;
+    overflow:visible!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  .print-sheet{
+    max-width:100%!important;
+    width:100%!important;
+    padding:0!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  .exam-banner{
+    margin-bottom:12px!important;
+    page-break-inside:avoid!important;
+    break-inside:avoid!important;
+  }
+  .exam-banner-body{
+    grid-template-columns:92px 1fr 122px!important;
+  }
+  .exam-logo-cell img{
+    width:68px!important;
+    height:68px!important;
+  }
+  .print-instructions{
+    margin-bottom:12px!important;
+    padding:8px 11px!important;
+    page-break-inside:avoid!important;
+    break-inside:avoid!important;
+  }
+  .print-signatures{
+    margin-top:28px!important;
+    page-break-inside:avoid!important;
+    break-inside:avoid!important;
+  }
+  .no-print{
+    display:none!important;
+  }
 }
 
 @media(max-width:760px){
